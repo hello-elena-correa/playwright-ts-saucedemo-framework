@@ -4,10 +4,12 @@ export class InventoryPage {
 
     readonly inventoryTitle: Locator;
     readonly productImages: Locator;
+    readonly sortingDropdown: Locator;
 
     constructor(private page: Page) {
         this.inventoryTitle = page.locator('[data-test="title"]');
         this.productImages = page.locator('img.inventory_item_img');
+        this.sortingDropdown = page.locator('[data-test="product-sort-container"]');
     }
 
     async getProductImageUrls(): Promise<string[]> {
@@ -24,5 +26,9 @@ export class InventoryPage {
             }
         }
         return urls;
+    }
+
+    async selectSortingOption(value: string): Promise<void> {
+        await this.sortingDropdown.selectOption(value);
     }
 }
