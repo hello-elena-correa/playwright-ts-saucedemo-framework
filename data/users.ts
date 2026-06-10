@@ -1,4 +1,4 @@
-const PASSWORD = 'secret_sauce';
+const PASSWORD = process.env.PASSWORD!;
 
 export const USERS = {
   standard: {
