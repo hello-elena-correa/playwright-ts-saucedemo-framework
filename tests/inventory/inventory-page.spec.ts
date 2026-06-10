@@ -3,6 +3,7 @@ import { InventoryPage } from '../../pages/InventoryPage.js';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { USERS } from '../../data/users.js';
 import { MESSAGES } from '../../data/messages.js'
+import { IMAGES } from '../../data/images.js'
 
 let inventoryPage: InventoryPage;
 let loginPage: LoginPage;
@@ -46,7 +47,6 @@ test.describe("Inventory - Products", () => {
     test("An error message appears when products sorting is failing", async ({ page }) => {
         await loginPage.login(USERS.error.username, USERS.error.password);
 
-        inventoryPage = new InventoryPage(page);
         await expect(inventoryPage.inventoryTitle).toBeVisible();
 
         let dialogsShown = 0;
@@ -65,4 +65,12 @@ test.describe("Inventory - Products", () => {
 
         expect(dialogsShown).toBe(4);
     });
+
+    test("Visual user displays an incorrect backpack image", async ({ page }) => {
+        await loginPage.login(USERS.visual.username, USERS.visual.password);
+
+        await expect(inventoryPage.inventoryTitle).toBeVisible();
+
+        expect(await inventoryPage.getBackpackImageSrc()).toBe(IMAGES.inventory.dog)
+    })
 });
